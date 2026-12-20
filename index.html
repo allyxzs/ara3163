@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3163 · Character Counter by Network</title>
+<meta name="description" content="Count characters against each network&#x27;s limit as you type.">
+<style>:root{--bg:#22102e;--a1:#e879f9;--a2:#38bdf8;--ink:#fdf4ff;--paper:#341a47}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="steps">
+<header>
+<div class="icon" aria-hidden="true">🔢 ✍️</div>
+<p class="kicker">ARA 3163 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3163"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3163", "num": 3163, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Character Counter by Network", "pt": "Contador de Caracteres por Rede", "es": "Contador de Caracteres por Red"}, "tagline": {"en": "Count characters against each network's limit as you type.", "pt": "Conte caracteres contra o limite de cada rede enquanto digita.", "es": "Cuenta caracteres contra el límite de cada red mientras escribes."}, "group": {"en": "Content", "pt": "Conteúdo", "es": "Contenido"}, "tips": {"en": ["Plan a week ahead, not a day at a time.", "Reuse one good idea in several formats before chasing new ones.", "Write credits down while you create, not after publishing."], "pt": ["Planeje a semana, não um dia de cada vez.", "Reaproveite uma boa ideia em vários formatos antes de caçar ideias novas.", "Anote os créditos enquanto cria, não depois de publicar."], "es": ["Planifica la semana, no un día cada vez.", "Reutiliza una buena idea en varios formatos antes de buscar ideas nuevas.", "Anota los créditos mientras creas, no después de publicar."]}, "toolTitle": {"en": "Character counter by network", "pt": "Contador de caracteres por rede", "es": "Contador de caracteres por red"}, "toolDesc": {"en": "Count characters, words and lines against common social network limits.", "pt": "Conte caracteres, palavras e linhas contra limites comuns das redes sociais.", "es": "Cuenta caracteres, palabras y líneas frente a límites comunes de redes sociales."}, "toolJs": "\nconst STR={\nen:{text:\"Your text\",chars:\"characters\",words:\"words\",lines:\"lines\",left:\"left\",over:\"over the limit\",ok:\"within limit\",clear:\"Clear\",x:\"X / Twitter post\",ig:\"Instagram caption\",li:\"LinkedIn post\",fb:\"Facebook post\",yt:\"YouTube title\",tt:\"TikTok caption\",th:\"Threads post\",bs:\"Bluesky post\"},\npt:{text:\"Seu texto\",chars:\"caracteres\",words:\"palavras\",lines:\"linhas\",left:\"restantes\",over:\"acima do limite\",ok:\"dentro do limite\",clear:\"Limpar\",x:\"Post no X / Twitter\",ig:\"Legenda do Instagram\",li:\"Post no LinkedIn\",fb:\"Post no Facebook\",yt:\"Título do YouTube\",tt:\"Legenda do TikTok\",th:\"Post no Threads\",bs:\"Post no Bluesky\"},\nes:{text:\"Tu texto\",chars:\"caracteres\",words:\"palabras\",lines:\"líneas\",left:\"restantes\",over:\"sobre el límite\",ok:\"dentro del límite\",clear:\"Borrar\",x:\"Publicación en X / Twitter\",ig:\"Pie de Instagram\",li:\"Publicación en LinkedIn\",fb:\"Publicación en Facebook\",yt:\"Título de YouTube\",tt:\"Pie de TikTok\",th:\"Publicación en Threads\",bs:\"Publicación en Bluesky\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nconst LIMITS=[[\"x\",280],[\"bs\",300],[\"th\",500],[\"yt\",100],[\"ig\",2200],[\"tt\",2200],[\"li\",3000],[\"fb\",63206]];\nel.innerHTML=`<label>${s.text}<textarea id=\"txt\" rows=\"7\"><\/textarea><\/label>\n<div class=\"row\"><span class=\"big mono\" id=\"cc\">0<\/span><span>${s.chars}<\/span>\n<span class=\"chip\" id=\"wc\"><\/span><span class=\"chip\" id=\"lc\"><\/span>\n<button type=\"button\" class=\"ghost\" id=\"clear\">${s.clear}<\/button><\/div>\n<div id=\"bars\"><\/div>`;\nconst $=id=>el.querySelector(\"#\"+id);\n$(\"txt\").value=localStorage.getItem(NS+\"text\")||\"\";\nfunction render(){\n const v=$(\"txt\").value,n=[...v].length;\n const words=v.trim()?v.trim().split(/\\s+/).length:0;\n const lines=v?v.split(\"\\n\").length:0;\n $(\"cc\").textContent=n;\n $(\"wc\").textContent=words+\" \"+s.words;\n $(\"lc\").textContent=lines+\" \"+s.lines;\n $(\"bars\").innerHTML=LIMITS.map(([key,lim])=>{\n  const pct=Math.min(100,lim?n/lim*100:0),left=lim-n,over=left<0;\n  return `<div class=\"card\"><div class=\"row\"><strong>${esc(s[key])}<\/strong><span class=\"mono\">${n} / ${lim}<\/span>\n  <span class=\"${over?\"err\":\"ok\"}\">${over?Math.abs(left)+\" \"+s.over:left+\" \"+s.left+\" · \"+s.ok}<\/span><\/div>\n  <div class=\"bar\" role=\"progressbar\" aria-valuenow=\"${Math.round(pct)}\" aria-valuemin=\"0\" aria-valuemax=\"100\"><span style=\"width:${pct}%\"><\/span><\/div><\/div>`;\n }).join(\"\");\n}\n$(\"txt\").oninput=()=>{localStorage.setItem(NS+\"text\",$(\"txt\").value);render()};\n$(\"clear\").onclick=()=>{$(\"txt\").value=\"\";localStorage.setItem(NS+\"text\",\"\");render()};\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
